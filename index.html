@@ -1,0 +1,269 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d18">
+<title>BGMI ESPORTS 2026</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080d18;color:white;font-family:Arial}
+header{background:#111d30;padding:18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.logo{font-size:21px;font-weight:bold;color:#36aaff}
+nav{display:flex;flex-wrap:wrap;justify-content:center;background:#101a2b;padding:8px}
+button{background:#168cff;color:white;border:0;padding:12px 16px;border-radius:8px;font-weight:bold;margin:4px;cursor:pointer}
+.secondary{background:#263650}
+.danger{background:#bd3548}
+main{max-width:950px;margin:auto;padding:15px}
+.page{display:none}
+.page.active{display:block}
+.card{background:#111d30;border:1px solid #263650;border-radius:14px;padding:20px;margin:15px 0}
+.hero{text-align:center;padding:35px 18px}
+h1,h2{color:#36aaff}
+input{width:100%;padding:13px;margin:7px 0 15px;background:#080d18;border:1px solid #344968;border-radius:8px;color:white}
+label{font-size:14px;color:#cbd7e8}
+.msg{padding:12px;color:#b9c9dc}
+.team{background:#192941;padding:14px;margin:10px 0;border-radius:9px}
+.hidden{display:none!important}
+footer{text-align:center;padding:25px;color:#8fa4bd}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">BGMI ESPORTS 2026</div>
+<div>INDIA'S TOURNAMENT ARENA</div>
+</header>
+
+<nav>
+<button onclick="showPage('home')">HOME</button>
+<button onclick="showPage('register')">REGISTER</button>
+<button onclick="showPage('room')">ROOM</button>
+<button onclick="showPage('admin')">ADMIN</button>
+</nav>
+
+<main>
+
+<section id="home" class="page active">
+<div class="card hero">
+<h1>WELCOME GAMERS!</h1>
+<p>Join BGMI ESPORTS 2026 Tournament Arena.</p>
+<button onclick="showPage('register')">REGISTER YOUR TEAM</button>
+</div>
+<div class="card">
+<h2>TOURNAMENT ARENA</h2>
+<p>Register your squad and compete for the top spot!</p>
+</div>
+</section>
+
+<section id="register" class="page">
+<div class="card">
+<h2>TEAM REGISTRATION</h2>
+<form id="registerForm">
+<label>Team Name</label>
+<input name="team_name" required>
+<label>Captain Name</label>
+<input name="captain_name" required>
+<label>Mobile Number</label>
+<input name="phone" required type="tel">
+<label>Email</label>
+<input name="email" type="email">
+<label>Player 1</label>
+<input name="player1" required>
+<label>Player 2</label>
+<input name="player2" required>
+<label>Player 3</label>
+<input name="player3" required>
+<label>Player 4</label>
+<input name="player4" required>
+<label>Payment UTR Number</label>
+<input name="payment_ref" required>
+<button type="submit" id="registerBtn">SUBMIT REGISTRATION</button>
+</form>
+<div id="registerMsg" class="msg"></div>
+</div>
+</section>
+
+<section id="room" class="page">
+<div class="card">
+<h2>ROOM DETAILS</h2>
+<p>Room ID: <strong id="roomId">Not announced</strong></p>
+<p>Password: <strong id="roomPassword">Not announced</strong></p>
+<button onclick="loadRoom()">REFRESH ROOM</button>
+</div>
+</section>
+
+<section id="admin" class="page">
+<div class="card" id="loginBox">
+<h2>ADMIN LOGIN</h2>
+<form id="loginForm">
+<label>Admin Email</label>
+<input name="email" type="email" required>
+<label>Password</label>
+<input name="password" type="password" required>
+<button type="submit">LOGIN</button>
+</form>
+<div id="loginMsg" class="msg"></div>
+</div>
+
+<div id="dashboard" class="hidden">
+<div class="card">
+<h2>ADMIN DASHBOARD</h2>
+<button onclick="loadTeams()">REFRESH TEAMS</button>
+<button class="danger" onclick="logout()">LOGOUT</button>
+<div id="teams" class="msg">No teams loaded.</div>
+</div>
+
+<div class="card">
+<h2>UPDATE ROOM</h2>
+<label>Room ID</label>
+<input id="newRoomId">
+<label>Room Password</label>
+<input id="newRoomPassword">
+<button onclick="saveRoom()">SAVE ROOM</button>
+<div id="roomMsg" class="msg"></div>
+</div>
+</div>
+</section>
+
+</main>
+<footer>© 2026 BGMI ESPORTS | Tournament Arena</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL="https://xngeoglzekcjeaqugqso.supabase.co";
+const SUPABASE_KEY="sb_publishable_N32e0A3QtxDdfEUKNAeCyg_1K3WdViO";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
+function showPage(id){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+if(id==='room')loadRoom();
+}
+
+function msg(id,text){
+document.getElementById(id).textContent=text;
+}
+
+function esc(value){
+return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+document.getElementById('registerForm').addEventListener('submit',async function(e){
+e.preventDefault();
+const btn=document.getElementById('registerBtn');
+btn.disabled=true;
+msg('registerMsg','Submitting...');
+const f=new FormData(this);
+const data={
+team_name:f.get('team_name').trim(),
+captain_name:f.get('captain_name').trim(),
+phone:f.get('phone').trim(),
+email:f.get('email').trim(),
+player1:f.get('player1').trim(),
+player2:f.get('player2').trim(),
+player3:f.get('player3').trim(),
+player4:f.get('player4').trim(),
+payment_ref:f.get('payment_ref').trim()
+};
+try{
+const {error}=await db.from('teams').insert([data]);
+if(error)throw error;
+msg('registerMsg','Registration successful! Payment verification pending.');
+this.reset();
+}catch(error){
+msg('registerMsg','Error: '+error.message);
+}finally{btn.disabled=false;}
+});
+
+document.getElementById('loginForm').addEventListener('submit',async function(e){
+e.preventDefault();
+msg('loginMsg','Checking...');
+const f=new FormData(this);
+const {error}=await db.auth.signInWithPassword({
+email:f.get('email'),password:f.get('password')
+});
+if(error){msg('loginMsg',error.message);return;}
+await checkAdmin();
+});
+
+async function checkAdmin(){
+const {data:{user}}=await db.auth.getUser();
+if(!user)return;
+const {data,error}=await db.from('admin_users')
+.select('user_id').eq('user_id',user.id).maybeSingle();
+if(error||!data){
+await db.auth.signOut();
+msg('loginMsg','Admin access not authorized.');
+return;
+}
+document.getElementById('loginBox').classList.add('hidden');
+document.getElementById('dashboard').classList.remove('hidden');
+loadTeams();
+}
+
+async function logout(){
+await db.auth.signOut();
+document.getElementById('dashboard').classList.add('hidden');
+document.getElementById('loginBox').classList.remove('hidden');
+}
+
+db.auth.onAuthStateChange(event=>{
+if(event==='SIGNED_OUT'){
+document.getElementById('dashboard').classList.add('hidden');
+document.getElementById('loginBox').classList.remove('hidden');
+}
+});
+
+async function loadTeams(){
+const box=document.getElementById('teams');
+box.textContent='Loading teams...';
+const {data,error}=await db.from('teams').select('*').order('created_at',{ascending:false});
+if(error){box.textContent='Error: '+error.message;return;}
+if(!data.length){box.textContent='No registered teams.';return;}
+box.innerHTML='';
+data.forEach(team=>{
+const item=document.createElement('div');
+item.className='team';
+item.innerHTML=`
+<h3></h3>
+<p>Captain: </p>
+<p>Phone: </p>
+<p>Players: </p>
+<p>UTR: </p>
+<p>Status: </p>
+<button onclick="setStatus(,'Verified')">APPROVE</button>
+<button class="danger" onclick="setStatus(,'Rejected')">REJECT</button>`;
+box.appendChild(item);
+});
+}
+
+async function setStatus(id,status){
+if(!confirm('Confirm '+status+'?'))return;
+const {error}=await db.from('teams').update({payment_status:status}).eq('id',id);
+if(error){alert(error.message);return;}
+alert('Payment status updated.');
+loadTeams();
+}
+
+async function loadRoom(){
+const {data,error}=await db.from('room_settings').select('*').eq('id',1).maybeSingle();
+if(error){msg('roomId','Unavailable');return;}
+document.getElementById('roomId').textContent=data?.room_id||'Not announced';
+document.getElementById('roomPassword').textContent=data?.room_password||'Not announced';
+}
+
+async function saveRoom(){
+const room_id=document.getElementById('newRoomId').value.trim();
+const room_password=document.getElementById('newRoomPassword').value.trim();
+const {error}=await db.from('room_settings').upsert({
+id:1,room_id,room_password,updated_at:new Date().toISOString()
+});
+msg('roomMsg',error?'Error: '+error.message:'Room saved successfully!');
+}
+
+checkAdmin();
+</script>
+</body>
+</html>
