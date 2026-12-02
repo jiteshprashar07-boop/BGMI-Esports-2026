@@ -3,214 +3,768 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080d18">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#06120f">
 <title>BGMI ESPORTS 2026</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#080d18;color:white;font-family:Arial}
-header{background:#111d30;padding:18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
-.logo{font-size:20px;font-weight:bold;color:#36aaff}
-button{background:#168cff;color:white;border:0;padding:12px 16px;border-radius:8px;font-weight:bold;margin:4px;cursor:pointer}
-.hero{text-align:center;padding:55px 15px;background:linear-gradient(135deg,#10294a,#30165c,#08101e)}
-.hero h1{font-size:32px;color:#40b5ff}
-.hero p{color:#ccd6e8}
-.container{max-width:1000px;margin:auto;padding:18px}
-.stats,.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:20px 0}
-.card{background:#121f34;border:1px solid #2c4261;padding:18px;border-radius:12px}
-.card h3{color:#40b5ff}
-.stat{text-align:center;background:#121f34;padding:18px;border-radius:10px}
-.stat strong{display:block;font-size:24px;color:#40b5ff}
-input,select{width:100%;padding:13px;margin:8px 0 15px;background:#081525;color:white;border:1px solid #344b6c;border-radius:8px}
-label{color:#b9cce5}
-.panel{background:#121f34;padding:20px;border-radius:12px;margin:18px 0}
-.hidden{display:none}
-.small{color:#b9cce5;font-size:14px;line-height:1.8}
-.tag{color:#72ffc0}
-footer{text-align:center;color:#8797af;padding:30px}
+:root{
+  --bg:#06120f;
+  --panel:#0d211b;
+  --panel2:#102b23;
+  --green:#00ff9d;
+  --blue:#00d9ff;
+  --text:#f4fff9;
+  --muted:#9bb7ab;
+  --border:#1b4939;
+}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+}
+header{
+  padding:20px;
+  text-align:center;
+  background:linear-gradient(135deg,#0d211b,#06120f);
+  border-bottom:1px solid var(--border);
+}
+.logo{
+  font-size:30px;
+  font-weight:900;
+  color:var(--green);
+  letter-spacing:2px;
+}
+header p{color:var(--muted);margin:8px 0}
+nav{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:8px;
+  padding:12px;
+  background:#091914;
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+button{
+  background:var(--green);
+  color:#03130c;
+  border:0;
+  padding:12px 16px;
+  border-radius:8px;
+  font-weight:bold;
+  cursor:pointer;
+}
+nav button{
+  background:var(--panel2);
+  color:var(--text);
+  border:1px solid var(--border);
+}
+nav button:hover{border-color:var(--green)}
+.container{
+  width:100%;
+  max-width:900px;
+  margin:auto;
+  padding:18px;
+}
+.page{display:none}
+.page.active{display:block}
+.hero{
+  padding:30px 20px;
+  border:1px solid var(--border);
+  border-radius:14px;
+  background:linear-gradient(135deg,#102b23,#071610);
+  text-align:center;
+}
+.hero h1{
+  font-size:34px;
+  margin:10px 0;
+  color:var(--green);
+}
+.hero p{color:var(--muted)}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:12px;
+  margin:18px 0;
+}
+.card{
+  background:var(--panel);
+  border:1px solid var(--border);
+  padding:18px;
+  border-radius:12px;
+}
+.card h3{margin-top:0;color:var(--blue)}
+.card strong{font-size:23px;color:var(--green)}
+.section-title{
+  color:var(--green);
+  border-bottom:1px solid var(--border);
+  padding-bottom:10px;
+}
+form,.admin-box{
+  background:var(--panel);
+  border:1px solid var(--border);
+  padding:18px;
+  border-radius:12px;
+  margin:15px 0;
+}
+label{
+  display:block;
+  margin:14px 0 6px;
+  color:#c5e8d8;
+  font-size:14px;
+}
+input,select,textarea{
+  width:100%;
+  padding:13px;
+  border-radius:7px;
+  border:1px solid var(--border);
+  background:#061710;
+  color:white;
+  outline:none;
+}
+input:focus,select:focus,textarea:focus{
+  border-color:var(--green);
+}
+input[type="checkbox"]{width:auto}
+.full{width:100%;margin-top:16px}
+.notice{
+  background:#102b23;
+  border-left:4px solid var(--blue);
+  padding:12px;
+  border-radius:6px;
+  color:#c5e8d8;
+  font-size:14px;
+}
+.status{
+  display:inline-block;
+  padding:5px 9px;
+  border-radius:5px;
+  background:#483b12;
+  color:#ffe58a;
+  font-size:12px;
+}
+.item{
+  background:var(--panel);
+  border:1px solid var(--border);
+  padding:15px;
+  border-radius:10px;
+  margin:12px 0;
+  overflow-wrap:anywhere;
+}
+.item h3{color:var(--green)}
+.small{font-size:13px;color:var(--muted)}
+.hidden{display:none!important}
+footer{
+  text-align:center;
+  padding:25px;
+  border-top:1px solid var(--border);
+  color:var(--muted);
+  font-size:13px;
+}
+hr{border:0;border-top:1px solid var(--border)}
 </style>
 </head>
+
 <body>
 
 <header>
-<div class="logo">BGMI ESPORTS 2026</div>
-<div>
-<button onclick="home()">HOME</button>
-<button onclick="registerPage()">REGISTER</button>
-<button onclick="admin()">ADMIN</button>
-</div>
+  <div class="logo">BGMI ESPORTS</div>
+  <p>INDIA'S BATTLEGROUND TOURNAMENT ARENA</p>
+  <p>UNOFFICIAL COMMUNITY TOURNAMENT</p>
 </header>
 
-<section class="hero">
-<h1>PLAY. COMPETE. WIN.</h1>
-<p>INDIA'S BATTLEGROUND TOURNAMENT ARENA</p>
-<button onclick="document.getElementById('events').scrollIntoView()">EXPLORE TOURNAMENTS</button>
+<nav>
+  <button onclick="show('homePage')">Home</button>
+  <button onclick="show('registerPage')">Register</button>
+  <button onclick="show('schedulePage')">Schedule</button>
+  <button onclick="show('leaderboardPage')">Leaderboard</button>
+  <button onclick="show('roomPage')">Room Details</button>
+  <button onclick="show('adminPage')">Admin</button>
+</nav>
+
+<main class="container">
+
+<!-- HOME -->
+<section id="homePage" class="page active">
+  <div class="hero">
+    <h1>DROP IN.<br>FIGHT HARD.<br>WIN BIG.</h1>
+    <p>BGMI ESPORTS 2026</p>
+    <p>Mobile • TPP • Competitive Tournament</p>
+    <button onclick="show('registerPage')">REGISTER YOUR TEAM</button>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h3>Entry Fee</h3>
+      <strong>₹50</strong>
+      <p class="small">Per team</p>
+    </div>
+    <div class="card">
+      <h3>Prize Pool</h3>
+      <strong>₹900</strong>
+      <p class="small">Total rewards</p>
+    </div>
+    <div class="card">
+      <h3>Mode</h3>
+      <strong>Squad</strong>
+      <p class="small">Solo and Duo also available</p>
+    </div>
+  </div>
+
+  <h2 class="section-title">Prize Distribution</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>1st Place</h3>
+      <strong>₹600</strong>
+    </div>
+    <div class="card">
+      <h3>2nd Place</h3>
+      <strong>₹200</strong>
+    </div>
+    <div class="card">
+      <h3>3rd Place</h3>
+      <strong>₹100</strong>
+    </div>
+  </div>
+
+  <div class="notice">
+    Unofficial fan-run event. Not affiliated with or endorsed by
+    KRAFTON or BGMI.
+  </div>
 </section>
 
-<main class="container" id="homePage">
-<div class="stats">
-<div class="stat"><strong>2026</strong>SEASON</div>
-<div class="stat"><strong id="total">3</strong>TOURNAMENTS</div>
-<div class="stat"><strong>₹50,000</strong>PRIZE POOL*</div>
-</div>
+<!-- REGISTRATION -->
+<section id="registerPage" class="page">
+  <h2 class="section-title">Tournament Registration</h2>
 
-<h2 id="events">🏆 UPCOMING TOURNAMENTS</h2>
-<div class="cards" id="tournaments"></div>
+  <div class="notice">
+    Fill in your team details carefully. Payment verification
+    will be pending until the tournament administrator checks it.
+  </div>
 
-<div class="panel">
-<h2>🏅 LEADERBOARD</h2>
-<div id="scores" class="small">No results published yet.</div>
-</div>
+  <form id="registerForm">
+    <label>Game Mode</label>
+    <select id="mode" required onchange="makePlayers()">
+      <option value="Solo">Solo</option>
+      <option value="Duo">Duo</option>
+      <option value="Squad" selected>Squad</option>
+    </select>
 
-<div class="panel">
-<h2>🔐 ROOM DETAILS</h2>
-<p class="small">Approved players will receive room details from the organizer.</p>
-</div>
-</main>
+    <label>Team Name</label>
+    <input id="teamName" required maxlength="40"
+           placeholder="Enter team name">
 
-<main class="container hidden" id="registerPage">
-<div class="panel">
-<h2>🎮 PLAYER REGISTRATION</h2>
-<form id="regForm">
-<label>Player Name</label>
-<input id="name" required placeholder="Your Name">
-<label>Mobile Number</label>
-<input id="mobile" required pattern="[0-9]{10}" placeholder="10 Digit Number">
-<label>BGMI Character ID</label>
-<input id="bgmi" required placeholder="BGMI ID">
-<label>Team Name</label>
-<input id="team" required placeholder="Team Name">
-<label>Tournament</label>
-<select id="event"></select>
-<label>Payment UTR (optional)</label>
-<input id="utr" placeholder="Payment Reference">
-<button type="submit">SUBMIT REGISTRATION</button>
-</form>
-<p class="small">Registration will remain pending until organizer approval. Do not pay without official payment instructions.</p>
-</div>
-</main>
+    <label>Captain Name</label>
+    <input id="captain" required maxlength="40"
+           placeholder="Captain name">
 
-<main class="container hidden" id="adminPage">
-<div class="panel">
-<h2>👑 ADMIN DASHBOARD</h2>
-<button onclick="addEvent()">ADD TOURNAMENT</button>
-<button onclick="viewPlayers()">VIEW PLAYERS</button>
-<button onclick="roomDetails()">SET ROOM DETAILS</button>
-<button onclick="results()">PUBLISH RESULTS</button>
-<button onclick="logout()">LOG OUT</button>
-<div id="adminData"></div>
-</div>
+    <div id="playersArea"></div>
+
+    <hr>
+
+    <h3>Payment Details</h3>
+    <p>Entry Fee: ₹50 per team</p>
+
+    <label>Payment UTR / Reference Number</label>
+    <input id="utr" required maxlength="80"
+           placeholder="Enter payment reference">
+
+    <label>Payment Screenshot Link (optional)</label>
+    <input id="paymentLink" type="url"
+           placeholder="Paste screenshot link">
+
+    <label>
+      <input type="checkbox" id="agree" required>
+      I agree to the tournament rules.
+    </label>
+
+    <button class="full" type="submit">
+      SUBMIT REGISTRATION
+    </button>
+  </form>
+
+  <div id="registerMessage"></div>
+</section>
+
+<!-- SCHEDULE -->
+<section id="schedulePage" class="page">
+  <h2 class="section-title">Tournament Schedule</h2>
+  <div id="scheduleList"></div>
+</section>
+
+<!-- LEADERBOARD -->
+<section id="leaderboardPage" class="page">
+  <h2 class="section-title">Leaderboard</h2>
+  <div id="leaderboardList"></div>
+</section>
+
+<!-- ROOM DETAILS -->
+<section id="roomPage" class="page">
+  <h2 class="section-title">Room Details</h2>
+
+  <div class="notice">
+    Room details will be published by the tournament administrator.
+  </div>
+
+  <div class="card">
+    <h3>Room ID</h3>
+    <strong id="roomId">Not published</strong>
+    <hr>
+    <h3>Room Password</h3>
+    <strong id="roomPassword">Not published</strong>
+  </div>
+</section>
+
+<!-- ADMIN -->
+<section id="adminPage" class="page">
+  <h2 class="section-title">Admin Panel</h2>
+
+  <div id="adminLogin" class="admin-box">
+    <h3>Administrator Login</h3>
+
+    <label>Admin Password</label>
+    <input id="adminPassword" type="password"
+           placeholder="Enter admin password">
+
+    <button class="full" onclick="adminLogin()">
+      LOGIN
+    </button>
+
+    <p class="small">
+      Default demo password: admin123
+    </p>
+  </div>
+
+  <div id="adminDashboard" class="hidden">
+
+    <button onclick="adminLogout()">LOGOUT</button>
+
+    <h3 class="section-title">Registrations</h3>
+    <div id="registrationList"></div>
+
+    <h3 class="section-title">Room Settings</h3>
+
+    <div class="admin-box">
+      <label>Room ID</label>
+      <input id="adminRoomId">
+
+      <label>Room Password</label>
+      <input id="adminRoomPassword">
+
+      <button class="full" onclick="saveRoom()">
+        SAVE ROOM DETAILS
+      </button>
+    </div>
+
+    <h3 class="section-title">Tournament Schedule</h3>
+
+    <div class="admin-box">
+      <label>Match Title</label>
+      <input id="matchTitle" placeholder="Match 1">
+
+      <label>Date and Time</label>
+      <input id="matchTime" type="datetime-local">
+
+      <button class="full" onclick="addMatch()">
+        ADD MATCH
+      </button>
+    </div>
+
+    <div id="adminSchedule"></div>
+
+    <h3 class="section-title">Publish Leaderboard</h3>
+
+    <div class="admin-box">
+      <label>Leaderboard (one team per line)</label>
+      <textarea id="scoreInput" rows="6"
+        placeholder="1. TAG - 25 points&#10;2. Team ABC - 18 points"></textarea>
+
+      <button class="full" onclick="saveScores()">
+        PUBLISH SCORES
+      </button>
+    </div>
+
+    <h3 class="section-title">Data Backup</h3>
+
+    <button onclick="exportData()">EXPORT REGISTRATIONS</button>
+    <button onclick="clearRegistrations()">CLEAR REGISTRATIONS</button>
+
+  </div>
+</section>
+
 </main>
 
 <footer>
-BGMI ESPORTS 2026 © All Rights Reserved<br>
-Unofficial community tournament platform. Not affiliated with KRAFTON.
+  BGMI ESPORTS 2026<br>
+  Unofficial Community Tournament<br>
+  Not affiliated with or endorsed by KRAFTON/BGMI.
 </footer>
 
 <script>
-const initial=[
-{id:1,name:"SOLO CHAMPIONSHIP",mode:"SOLO",fee:50,prize:1000},
-{id:2,name:"DUO BATTLE",mode:"DUO",fee:100,prize:2000},
-{id:3,name:"SQUAD CHAMPIONSHIP",mode:"SQUAD",fee:200,prize:5000}
-];
-function read(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}}
-function write(k,v){localStorage.setItem(k,JSON.stringify(v))}
-let events=read("bg_events",initial);
-let players=read("bg_players",[]);
-let leaderboard=read("bg_scores",[]);
-function safe(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function render(){
-events=read("bg_events",initial);
-players=read("bg_players",[]);
-document.getElementById("total").textContent=events.length;
-document.getElementById("tournaments").innerHTML=events.map(e=>`
-<div class="card">
-<span class="tag">UPCOMING</span>
-<h3></h3>
-<p class="small">Mode: <br>Entry Fee: ₹<br>Prize Pool: ₹<br>Date: Coming Soon</p>
-<button onclick="join()">JOIN TOURNAMENT</button>
-</div>`).join("");
-document.getElementById("event").innerHTML=events.map(e=>`<option value=""></option>`).join("");
-document.getElementById("scores").innerHTML=leaderboard.length?leaderboard.map((x,i)=>(i+1)+". "+safe(x)).join("<br>"):"No results published yet.";
-}
-function show(id){
-["homePage","registerPage","adminPage"].forEach(x=>document.getElementById(x).classList.toggle("hidden",x!==id));
-window.scrollTo(0,0);
-}
-function home(){show("homePage")}
-function registerPage(){show("registerPage")}
-function join(id){document.getElementById("event").value=id;registerPage()}
-document.getElementById("regForm").addEventListener("submit",function(e){
-e.preventDefault();
-players=read("bg_players",[]);
-let p={
-name:document.getElementById("name").value.trim(),
-mobile:document.getElementById("mobile").value.trim(),
-bgmi:document.getElementById("bgmi").value.trim(),
-team:document.getElementById("team").value.trim(),
-event:document.getElementById("event").value,
-utr:document.getElementById("utr").value.trim(),
-status:"Pending"
+const STORE_KEY = "bgmi_esports_2026_data";
+
+let data = {
+  registrations: [],
+  schedule: [],
+  leaderboard: [],
+  room: {
+    id: "",
+    password: ""
+  }
 };
-if(players.some(x=>x.bgmi===p.bgmi)){alert("BGMI ID already registered");return}
-players.push(p);write("bg_players",players);
-this.reset();
-alert("Registration saved on this device. Approval pending.");
-home();
+
+function loadData(){
+  try{
+    const saved = localStorage.getItem(STORE_KEY);
+    if(saved){
+      data = JSON.parse(saved);
+    }
+  }catch(e){
+    console.log("Data load error",e);
+  }
+
+  if(!data.registrations) data.registrations=[];
+  if(!data.schedule) data.schedule=[];
+  if(!data.leaderboard) data.leaderboard=[];
+  if(!data.room) data.room={id:"",password:""};
+}
+
+function saveData(){
+  localStorage.setItem(STORE_KEY,JSON.stringify(data));
+}
+
+function safe(value){
+  return String(value ?? "").replace(/[&<>"']/g,function(c){
+    return {
+      "&":"&amp;",
+      "<":"&lt;",
+      ">":"&gt;",
+      '"':"&quot;",
+      "'":"&#39;"
+    }[c];
+  });
+}
+
+function show(id){
+  document.querySelectorAll(".page").forEach(page=>{
+    page.classList.toggle("active",page.id===id);
+  });
+
+  window.scrollTo(0,0);
+
+  if(id==="schedulePage") renderSchedule();
+  if(id==="leaderboardPage") renderLeaderboard();
+  if(id==="roomPage") renderRoom();
+  if(id==="adminPage") renderAdmin();
+}
+
+function makePlayers(){
+  const mode=document.getElementById("mode").value;
+  const count=mode==="Solo"?1:mode==="Duo"?2:4;
+
+  let html="";
+
+  for(let i=1;i<=count;i++){
+    html+=`
+      <h3>Player ${i}</h3>
+
+      <label>Player ${i} Name</label>
+      <input id="playerName${i}" required maxlength="40"
+             placeholder="Player name">
+
+      <label>Player ${i} BGMI ID</label>
+      <input id="playerId${i}" required maxlength="30"
+             placeholder="BGMI numeric ID">
+    `;
+  }
+
+  document.getElementById("playersArea").innerHTML=html;
+}
+
+document.getElementById("registerForm")
+.addEventListener("submit",function(e){
+  e.preventDefault();
+
+  const mode=document.getElementById("mode").value;
+  const count=mode==="Solo"?1:mode==="Duo"?2:4;
+
+  const players=[];
+
+  for(let i=1;i<=count;i++){
+    players.push({
+      name:document.getElementById("playerName"+i).value.trim(),
+      id:document.getElementById("playerId"+i).value.trim()
+    });
+  }
+
+  const registration={
+    id:"REG-"+Date.now(),
+    mode:mode,
+    team:document.getElementById("teamName").value.trim(),
+    captain:document.getElementById("captain").value.trim(),
+    players:players,
+    utr:document.getElementById("utr").value.trim(),
+    paymentLink:document.getElementById("paymentLink").value.trim(),
+    paymentStatus:"Pending",
+    registeredAt:new Date().toISOString()
+  };
+
+  data.registrations.push(registration);
+  saveData();
+
+  document.getElementById("registerMessage").innerHTML=`
+    <div class="item">
+      <h3>Registration Submitted!</h3>
+      <p>Registration ID: ${safe(registration.id)}</p>
+      <p>Team: ${safe(registration.team)}</p>
+      <span class="status">Payment Verification Pending</span>
+    </div>
+  `;
+
+  this.reset();
+  makePlayers();
 });
-function admin(){
-let pass=prompt("Admin Password");
-if(pass==="2026admin"){show("adminPage")}else if(pass!==null){alert("Incorrect Password")}
+
+function renderSchedule(){
+  const box=document.getElementById("scheduleList");
+
+  if(!data.schedule.length){
+    box.innerHTML='<div class="item">Schedule not published yet.</div>';
+    return;
+  }
+
+  box.innerHTML=data.schedule.map(match=>`
+    <div class="item">
+      <h3>${safe(match.title)}</h3>
+      <p>${safe(match.time)}</p>
+    </div>
+  `).join("");
 }
-function logout(){home()}
-function addEvent(){
-let name=prompt("Tournament Name");
-if(!name)return;
-let mode=prompt("Mode Solo/Duo/Squad","Squad");
-let fee=Number(prompt("Entry Fee","100"));
-let prize=Number(prompt("Prize Pool","2000"));
-if(!Number.isFinite(fee)||!Number.isFinite(prize)||fee<0||prize<0){alert("Invalid amount");return}
-events.push({id:Date.now(),name,mode,fee,prize});
-write("bg_events",events);render();alert("Tournament Added");
+
+function renderLeaderboard(){
+  const box=document.getElementById("leaderboardList");
+
+  if(!data.leaderboard.length){
+    box.innerHTML='<div class="item">No results published yet.</div>';
+    return;
+  }
+
+  box.innerHTML=data.leaderboard.map((score,i)=>`
+    <div class="item">
+      <h3>${i+1}. ${safe(score)}</h3>
+    </div>
+  `).join("");
 }
-function viewPlayers(){
-players=read("bg_players",[]);
-document.getElementById("adminData").innerHTML=players.length?players.map((p,i)=>`
-<div class="card">
-<b></b>
-<p class="small">Mobile: <br>BGMI: <br>Team: <br>UTR: <br>Status: </p>
-<button onclick="approve()">APPROVE</button>
-<button onclick="reject()">REJECT</button>
-</div>`).join(""):"No Players Registered";
+
+function renderRoom(){
+  document.getElementById("roomId").textContent=
+    data.room.id||"Not published";
+
+  document.getElementById("roomPassword").textContent=
+    data.room.password||"Not published";
 }
-function approve(i){players=read("bg_players",[]);if(!players[i])return;players[i].status="Approved";write("bg_players",players);viewPlayers()}
-function reject(i){players=read("bg_players",[]);if(!players[i])return;players[i].status="Rejected";write("bg_players",players);viewPlayers()}
-function roomDetails(){
-let id=prompt("Room ID");if(id===null)return;
-let pass=prompt("Room Password");if(pass===null)return;
-write("bg_room",{id,password:pass});alert("Room details saved locally");
+
+function adminLogin(){
+  const password=document.getElementById("adminPassword").value;
+
+  if(password==="admin123"){
+    sessionStorage.setItem("bgmi_admin","yes");
+    renderAdmin();
+  }else{
+    alert("Incorrect password");
+  }
 }
-function results(){
-let x=prompt("Enter winners separated by commas");
-if(x===null)return;
-leaderboard=x.split(",").map(s=>s.trim()).filter(Boolean);
-write("bg_scores",leaderboard);render();alert("Results published");
+
+function adminLogout(){
+  sessionStorage.removeItem("bgmi_admin");
+  renderAdmin();
 }
-render();
+
+function renderAdmin(){
+  const loggedIn=sessionStorage.getItem("bgmi_admin")==="yes";
+
+  document.getElementById("adminLogin")
+    .classList.toggle("hidden",loggedIn);
+
+  document.getElementById("adminDashboard")
+    .classList.toggle("hidden",!loggedIn);
+
+  if(!loggedIn) return;
+
+  renderRegistrations();
+  renderAdminSchedule();
+
+  document.getElementById("adminRoomId").value=data.room.id||"";
+  document.getElementById("adminRoomPassword").value=
+    data.room.password||"";
+
+  document.getElementById("scoreInput").value=
+    data.leaderboard.join("\n");
+}
+
+function renderRegistrations(){
+  const box=document.getElementById("registrationList");
+
+  if(!data.registrations.length){
+    box.innerHTML='<div class="item">No registrations yet.</div>';
+    return;
+  }
+
+  box.innerHTML=data.registrations.map((r,index)=>`
+    <div class="item">
+      <h3>${safe(r.team)}</h3>
+      <p>Mode: ${safe(r.mode)}</p>
+      <p>Captain: ${safe(r.captain)}</p>
+      <p>Registration ID: ${safe(r.id)}</p>
+      <p>UTR: ${safe(r.utr)}</p>
+
+      <p>
+        Payment:
+        <span class="status">${safe(r.paymentStatus)}</span>
+      </p>
+
+      <h4>Players</h4>
+      ${r.players.map(p=>`
+        <p>${safe(p.name)} — ID: ${safe(p.id)}</p>
+      `).join("")}
+
+      ${r.paymentLink?`
+        <p>
+          <a href="${safe(r.paymentLink)}"
+             target="_blank" rel="noopener">
+             View Payment Screenshot
+          </a>
+        </p>
+      `:""}
+
+      <button onclick="verifyPayment(${index})">
+        VERIFY PAYMENT
+      </button>
+
+      <button onclick="rejectPayment(${index})">
+        REJECT PAYMENT
+      </button>
+
+      <button onclick="deleteRegistration(${index})">
+        DELETE
+      </button>
+    </div>
+  `).join("");
+}
+
+function verifyPayment(index){
+  data.registrations[index].paymentStatus="Verified";
+  saveData();
+  renderRegistrations();
+}
+
+function rejectPayment(index){
+  data.registrations[index].paymentStatus="Rejected";
+  saveData();
+  renderRegistrations();
+}
+
+function deleteRegistration(index){
+  if(!confirm("Delete this registration?")) return;
+
+  data.registrations.splice(index,1);
+  saveData();
+  renderRegistrations();
+}
+
+function saveRoom(){
+  data.room.id=document.getElementById("adminRoomId").value.trim();
+  data.room.password=
+    document.getElementById("adminRoomPassword").value.trim();
+
+  saveData();
+  renderRoom();
+
+  alert("Room details saved on this browser.");
+}
+
+function addMatch(){
+  const title=document.getElementById("matchTitle").value.trim();
+  const time=document.getElementById("matchTime").value;
+
+  if(!title||!time){
+    alert("Enter match title and date/time.");
+    return;
+  }
+
+  data.schedule.push({title,time});
+  saveData();
+
+  document.getElementById("matchTitle").value="";
+  document.getElementById("matchTime").value="";
+
+  renderAdminSchedule();
+}
+
+function renderAdminSchedule(){
+  const box=document.getElementById("adminSchedule");
+
+  box.innerHTML=data.schedule.map((match,index)=>`
+    <div class="item">
+      <h3>${safe(match.title)}</h3>
+      <p>${safe(match.time)}</p>
+      <button onclick="deleteMatch(${index})">DELETE MATCH</button>
+    </div>
+  `).join("");
+}
+
+function deleteMatch(index){
+  data.schedule.splice(index,1);
+  saveData();
+  renderAdminSchedule();
+}
+
+function saveScores(){
+  const scores=document.getElementById("scoreInput").value
+    .split("\n")
+    .map(x=>x.trim())
+    .filter(Boolean);
+
+  data.leaderboard=scores;
+  saveData();
+
+  alert("Leaderboard published on this browser.");
+}
+
+function exportData(){
+  const file=new Blob(
+    [JSON.stringify(data,null,2)],
+    {type:"application/json"}
+  );
+
+  const url=URL.createObjectURL(file);
+  const a=document.createElement("a");
+
+  a.href=url;
+  a.download="bgmi-esports-backup.json";
+  a.click();
+
+  URL.revokeObjectURL(url);
+}
+
+function clearRegistrations(){
+  if(!confirm("Delete ALL registrations?")) return;
+
+  data.registrations=[];
+  saveData();
+  renderRegistrations();
+}
+
+loadData();
+makePlayers();
+renderSchedule();
+renderLeaderboard();
+renderRoom();
 </script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-<script>
-const SUPABASE_URL = "https://xngeoglzekcjeaqugqso.supabase.co";
-
-const SUPABASE_KEY = "sb_publishable_N32e0A3QtxDdfEUKNAeCyg_1K3WdViO";
-
-const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
-
-console.log("BGMI ESPORTS Supabase Connected!");
-</script>
 </body>
 </html>
